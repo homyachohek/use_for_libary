@@ -1,0 +1,45 @@
+import telebot
+from telebot import types
+
+bot = telebot.TeleBot("ВАШ_ТОКЕН_ОТ_BOTFATHER") # подключает бота по его уникальному токену
+
+# --- Обработка событий (хэндлеры) ---
+@bot.message_handler(commands=['start', 'help']) # реагирует на команды /start и /help
+@bot.message_handler(content_types=['text'])     # реагирует на любое текстовое сообщение
+@bot.message_handler(content_types=['photo'])    # реагирует, если пользователь прислал фото
+@bot.callback_query_handler(func=lambda call: True) # реагирует на нажатие прозрачных кнопок под сообщением
+
+# --- Отправка сообщений и файлов ---
+bot.send_message(chat_id, "Текст")               # отправляет обычное текстовое сообщение в чат
+bot.reply_to(message, "Ответ")                   # отвечает на конкретное сообщение пользователя (с цитатой)
+bot.send_photo(chat_id, photo)                   # отправляет картинку (по ссылке или открытый файл)
+bot.send_document(chat_id, doc)                  # отправляет документ или любой файл
+bot.send_audio(chat_id, audio)                   # отправляет аудиофайл или музыку
+bot.send_voice(chat_id, voice)                   # отправляет голосовое сообщение
+bot.send_video(chat_id, video)                   # отправляет видеофайл
+bot.send_sticker(chat_id, sticker_id)            # отправляет стикер по его ID
+bot.send_location(chat_id, lat, lon)             # отправляет геолокацию по широте и долготе
+
+# --- Управление сообщениями и чатом ---
+bot.edit_message_text("Новый текст", chat_id, message_id) # изменяет текст уже отправленного сообщения
+bot.delete_message(chat_id, message_id)          # удаляет сообщение из чата
+bot.forward_message(to_chat_id, from_chat_id, message_id) # пересылает сообщение из одного чата в другой
+bot.send_chat_action(chat_id, 'typing')          # показывает статус «печатает...» вверху чата
+bot.answer_callback_query(call.id, "Готово!")    # убирает «часики» с прозрачной кнопки и показывает всплывающее окно
+
+# --- Кнопки под строкой ввода (Reply-клавиатура) ---
+markup = types.ReplyKeyboardMarkup(resize_keyboard=True) # создаёт обычную клавиатуру (подгоняет размер кнопок)
+btn = types.KeyboardButton("Кнопка 1")           # создаёт обычную кнопку с текстом
+markup.add(btn)                                  # добавляет кнопку на клавиатуру
+# (чтобы показать её, в send_message добавляют аргумент reply_markup=markup)
+types.ReplyKeyboardRemove()                      # убирает обычную клавиатуру с экрана пользователя
+
+# --- Прозрачные кнопки под сообщением (Inline-клавиатура) ---
+inline_markup = types.InlineKeyboardMarkup()     # создаёт прозрачную клавиатуру под сообщением
+ibtn1 = types.InlineKeyboardButton("Сайт", url="https://ya.ru") # создаёт кнопку-ссылку
+ibtn2 = types.InlineKeyboardButton("Жми", callback_data="btn_1") # создаёт кнопку, передающую скрытый сигнал боту
+inline_markup.add(ibtn1, ibtn2)                  # добавляет обе кнопки в один ряд
+
+# --- Пошаговый диалог и запуск ---
+bot.register_next_step_handler(message, next_func) # ждёт следующее сообщение от пользователя и передаёт его в функцию next_func
+bot.polling(none_stop=True)                      # запускает бота в бесконечном цикле (чтобы он постоянно проверял новые сообщения)
