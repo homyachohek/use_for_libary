@@ -117,3 +117,13 @@ cursor.execute("INSERT INTO users VALUES (?)", ("Алекс",)) # добавля
 conn.commit()                           # сохраняет изменения в файл базы
 rows = cursor.execute("SELECT * FROM users").fetchall() # забирает все строки из таблицы списком
 conn.close()                            # закрывает соединение с базой данных
+
+
+# --- 13. JSON (Сохранение и загрузка данных) ---
+import json
+with open("save.json", "w", encoding="utf-8") as f: # открывает файл на запись ("w")
+    json.dump(data, f, indent=4, ensure_ascii=False) # сохраняет словарь в файл с отступами и русскими буквами
+with open("save.json", "r", encoding="utf-8") as f: # открывает файл на чтение ("r")
+    data = json.load(f)                 # загружает данные из файла обратно в словарь Python
+text = json.dumps(data, ensure_ascii=False) # превращает словарь в JSON-строку (в памяти)
+data = json.loads(text)                 # превращает JSON-строку обратно в словарь Python
