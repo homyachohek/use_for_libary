@@ -1,0 +1,6 @@
+import tkinter as tk
+root = tk.Tk()                    # создаёт главное окно
+entry = tk.Entry(root)            # создаёт поле ввода текста
+btn = tk.Button(root, text="ОК", command=func) # создаёт кнопку с привязкой функции
+btn.pack(pady=10)                 # размещает элемент в окне
+root.mainloop()                   # запускает главный цикл окна
