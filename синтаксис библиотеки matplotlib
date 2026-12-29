@@ -1,0 +1,7 @@
+import matplotlib.pyplot as plt
+import numpy as np
+x = np.linspace(-10, 10, 100)     # создаёт 100 точек от -10 до 10
+y = x**2                          # вычисляет функцию y = x²
+plt.plot(x, y, label="y = x²")    # строит график по точкам X и Y
+plt.grid(True)                    # включает фоновую сетку
+plt.show()                        # выводит график на экран
