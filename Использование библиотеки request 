@@ -1,0 +1,21 @@
+import requests
+
+# --- Отправка запросов к API ---
+response = requests.get("https://example.com")                 # отправляет GET-запрос (получает данные от сервера)
+response = requests.get("https://example.com", params={"city": "Moscow"}) # передаёт параметры поиска в ссылку (?city=Moscow)
+response = requests.post("https://example.com", json={"name": "Alex"})    # отправляет POST-запрос (передаёт данные на сервер)
+
+# --- Заголовки и авторизация (ключи API) ---
+headers = {"Authorization": "Bearer ВАШ_API_КЛЮЧ"}                       # создаёт заголовок с секретным ключом доступа
+response = requests.get("https://example.com", headers=headers) # отправляет запрос с авторизацией
+
+# --- Работа с ответом сервера ---
+response.status_code              # возвращает код ответа сервера (200 — всё успешно, 404 — не найдено, 401 — ошибка ключа)
+data = response.json()            # превращает ответ API из формата JSON в обычный словарь или список Python
+text = response.text              # возвращает ответ сервера в виде обычного текста или HTML-кода страницы
+content = response.content        # возвращает ответ в виде сырых байтов (нужно для скачивания картинок, музыки и файлов)
+
+# --- Обработка ошибок и тайм-ауты ---
+response = requests.get("https://example.com", timeout=5)           # ждёт ответ максимум 5 секунд (чтобы программа не зависла навсегда)
+response.raise_for_status()       # вызывает ошибку Python, если сервер вернул код ошибки (4xx или 5xx)
+
