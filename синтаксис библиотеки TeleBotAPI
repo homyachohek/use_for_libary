@@ -1,0 +1,6 @@
+import telebot
+bot = telebot.TeleBot("ТОКЕН")    # подключает бота по токену
+@bot.message_handler(commands=['start']) # реагирует на команду /start
+def start(message):
+    bot.send_message(message.chat.id, "Привет!") # отправляет сообщение в чат
+bot.infinity_polling()            # запускает бота в бесконечном цикле
