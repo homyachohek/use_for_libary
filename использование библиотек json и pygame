@@ -1,32 +1,44 @@
 import pygame, json, os, sys
 
-pygame.init()                                          # запускаем движок pygame
-screen = pygame.display.set_mode((800, 600))           # создаём окно игры 800x600
-clock = pygame.time.Clock()                            # создаём таймер для контроля FPS
+pygame.init()                                          # запускаем pygame
+screen = pygame.display.set_mode((800, 600))           # создаём окно 800x600
+clock = pygame.time.Clock()                            # создаём таймер FPS
 
-# --- Загрузка прогресса при запуске ---
-if os.path.exists("save.json"):                        # проверяем, есть ли уже файл сохранения
+# --- 1. Загрузка всех данных при запуске ---
+if os.path.exists("save.json"):                        # проверяем, есть ли файл сохранения
     with open("save.json", "r", encoding="utf-8") as f:
-        data = json.load(f)                          # загружаем сохранённые данные из файла
+        data = json.load(f)                          # загружаем весь прогресс из файла
 else:
-    data = {"x": 375, "y": 275}                        # если файла нет — задаём стартовые координаты
+    data = {                                           # стартовые данные для новой игры
+        "x": 375, "y": 275,                            # местоположение
+        "coins": 0,                                    # количество монет
+        "inventory": ["яблоко"],                       # список предметов в рюкзаке
+        "weapon": "деревянный меч"                     # надетая вещь
+    }
 
-player = pygame.Rect(data["x"], data["y"], 50, 50)     # создаём игрока по загруженным координатам
+player = pygame.Rect(data["x"], data["y"], 50, 50)     # ставим игрока на сохранённое место
 
-# --- Главный игровой цикл ---
+# --- 2. Главный игровой цикл ---
 while True:
-    for event in pygame.event.get():                   # проверяем все события (кнопки, мышь)
-        if event.type == pygame.QUIT:                  # если игрок нажал на крестик окна
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:                  # при закрытии окна
+            data["x"], data["y"] = player.x, player.y  # обновляем координаты в словаре
             with open("save.json", "w", encoding="utf-8") as f:
-                json.dump({"x": player.x, "y": player.y}, f) # сохраняем текущие координаты в файл
-            pygame.quit()                              # закрываем pygame
-            sys.exit()                                 # полностью завершаем программу
+                json.dump(data, f, indent=4, ensure_ascii=False) # сохраняем весь словарь в файл
+            pygame.quit()
+            sys.exit()
 
-    keys = pygame.key.get_pressed()                    # проверяем, какие клавиши сейчас зажаты
-    if keys[pygame.K_LEFT]: player.x -= 5              # двигаем влево
-    if keys[pygame.K_RIGHT]: player.x += 5             # двигаем вправо
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:            # тест: нажатие Пробела даёт монету и вещь
+                data["coins"] += 1                     # прибавляем монету
+                data["inventory"].append("зелье")      # добавляем предмет в инвентарь
+                print(f"Монет: {data['coins']}, Рюкзак: {data['inventory']}")
 
-    screen.fill((30, 30, 30))                          # закрашиваем экран тёмно-серым цветом
-    pygame.draw.rect(screen, (220, 50, 50), player)    # рисуем красный квадрат игрока
-    pygame.display.flip()                              # обновляем экран (показываем новый кадр)
-    clock.tick(60)                                     # ограничиваем скорость игры до 60 кадров/сек
+    keys = pygame.key.get_pressed()                    # движение стрелками
+    if keys[pygame.K_LEFT]: player.x -= 5
+    if keys[pygame.K_RIGHT]: player.x += 5
+
+    screen.fill((30, 30, 30))
+    pygame.draw.rect(screen, (220, 50, 50), player)
+    pygame.display.flip()
+    clock.tick(60)
