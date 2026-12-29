@@ -1,0 +1,7 @@
+from fastapi import FastAPI
+import uvicorn
+app = FastAPI()                   # создаёт объект сервера
+@app.get("/")                     # обрабатывает GET-запрос по главному адресу
+def home():
+    return {"status": "ok"}       # возвращает словарь в виде JSON-ответа
+uvicorn.run(app, host="127.0.0.1", port=8000) # запускает сервер локально
