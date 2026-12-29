@@ -1,0 +1,6 @@
+import sqlite3
+conn = sqlite3.connect("base.db") # подключается к файлу базы данных (или создаёт его)
+cursor = conn.cursor()            # создаёт курсор для выполнения SQL-команд
+cursor.execute("INSERT INTO users VALUES (?)", ("Алекс",)) # добавляет запись в таблицу
+conn.commit()                     # сохраняет изменения в файл базы
+rows = cursor.execute("SELECT * FROM users").fetchall() # забирает все строки из таблицы
