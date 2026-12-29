@@ -1,0 +1,119 @@
+# --- 1. TURTLE (Рисование черепашкой) ---
+import turtle
+turtle.forward(100)                     # двигает черепаху вперёд на 100 пикселей
+turtle.backward(100)                    # двигает черепаху назад на 100 пикселей
+turtle.left(90)                         # поворачивает на 90° влево
+turtle.right(90)                        # поворачивает на 90° вправо
+turtle.up()                             # поднимает перо (не рисует при движении)
+turtle.down()                           # опускает перо (снова рисует)
+turtle.color("red", "yellow")           # задаёт цвет линии (красный) и заливки (жёлтый)
+turtle.begin_fill()                     # начинает запоминать контур для заливки
+turtle.end_fill()                       # заливает нарисованную фигуру цветом
+turtle.done()                           # оставляет окно открытым после завершения
+
+
+# --- 2. TELEBOT (Telegram-боты) ---
+import telebot
+from telebot import types
+bot = telebot.TeleBot("ВАШ_ТОКЕН")      # подключает бота по токену от @BotFather
+@bot.message_handler(commands=['start']) # реагирует на команду /start
+def start(message):
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True) # создаёт обычную клавиатуру
+    markup.add(types.KeyboardButton("Кнопка")) # добавляет кнопку на клавиатуру
+    bot.send_message(message.chat.id, "Привет!", reply_markup=markup) # отправляет сообщение с кнопкой
+bot.infinity_polling()                  # запускает бесконечный цикл проверки сообщений
+
+
+# --- 3. MATPLOTLIB + NUMPY (Графики функций) ---
+import matplotlib.pyplot as plt
+import numpy as np
+x = np.linspace(-10, 10, 100)           # создаёт массив из 100 точек от -10 до 10
+y = x**2                                # вычисляет значения функции (парабола)
+plt.plot(x, y, color="blue", label="y=x²") # строит линейный график
+plt.title("График")                     # добавляет заголовок графика
+plt.grid(True)                          # включает фоновую сетку
+plt.legend()                            # показывает рамку с названиями линий
+plt.show()                              # выводит график на экран
+
+
+# --- 4. PYGAME (2D-игры) ---
+import pygame
+pygame.init()                           # запускает все модули pygame
+screen = pygame.display.set_mode((800, 600)) # создаёт окно игры 800x600 пикселей
+clock = pygame.time.Clock()             # создаёт таймер для контроля FPS
+screen.fill((255, 255, 255))            # заливает экран белым цветом (очищает кадр)
+pygame.draw.rect(screen, (255, 0, 0), (10, 20, 50, 50)) # рисует красный квадрат (X, Y, ширина, высота)
+pygame.display.flip()                   # обновляет экран (показывает новый кадр)
+clock.tick(60)                          # ограничивает скорость игры до 60 кадров в секунду
+
+
+# --- 5. RANDOM (Случайные числа и выбор) ---
+import random
+random.randint(1, 10)                   # возвращает случайное целое число от 1 до 10 включительно
+random.random()                         # возвращает случайное дробное число от 0.0 до 1.0
+random.choice(["а", "б", "в"])          # выбирает один случайный элемент из списка
+random.shuffle(my_list)                 # перемешивает элементы внутри списка в случайном порядке
+
+
+# --- 6. TIME (Время и задержки) ---
+import time
+time.sleep(2)                           # ставит программу на паузу на 2 секунды
+time.strftime("%H:%M:%S")               # возвращает текущее время строкой (Часы:Минуты:Секунды)
+start = time.perf_counter()             # засекает точное время старта (для секундомера)
+
+
+# --- 7. REQUESTS (Запросы к сайтам и API) ---
+import requests
+res = requests.get("https://example.com", params={"q": "test"}) # отправляет GET-запрос (получить данные)
+res = requests.post("https://example.com", json={"name": "Alex"}) # отправляет POST-запрос (передать данные)
+data = res.json()                       # превращает ответ сервера из JSON в словарь Python
+
+
+# --- 8. FASTAPI (Свой веб-сервер и API) ---
+from fastapi import FastAPI
+import uvicorn
+app = FastAPI()                         # создаёт главный объект сервера
+@app.get("/")                           # обрабатывает GET-запрос по главному адресу сайта
+def home():
+    return {"message": "Работает!"}     # возвращает словарь в виде JSON-ответа
+uvicorn.run(app, host="127.0.0.1", port=8000) # запускает сервер локально на порту 8000
+
+
+# --- 9. OS и SYS (Система, файлы и сам Python) ---
+import os, sys
+os.getcwd()                             # показывает текущую папку, где запущен скрипт
+os.mkdir("new_folder")                  # создаёт новую папку
+os.path.exists("file.txt")              # проверяет, существует ли файл (True или False)
+os.remove("file.txt")                   # удаляет файл с устройства
+sys.exit()                              # немедленно завершает работу программы Python
+
+
+# --- 10. TKINTER (Классический интерфейс для ПК) ---
+import tkinter as tk
+root = tk.Tk()                          # создаёт главное окно
+label = tk.Label(root, text="Текст")    # создаёт текстовую надпись
+entry = tk.Entry(root)                  # создаёт поле для ввода текста
+btn = tk.Button(root, text="ОК", command=func) # создаёт кнопку с действием
+btn.pack(pady=10)                       # размещает элемент в окне с отступом
+root.mainloop()                         # запускает главный цикл окна
+
+
+# --- 11. CUSTOMTKINTER (Современный интерфейс для ПК) ---
+import customtkinter as ctk
+ctk.set_appearance_mode("dark")         # включает тёмную тему ("dark" / "light")
+app = ctk.CTk()                         # создаёт современное окно
+entry = ctk.CTkEntry(app, placeholder_text="Введите текст...") # поле ввода с подсказкой внутри
+btn = ctk.CTkButton(app, text="Жми", corner_radius=10) # скруглённая современная кнопка
+btn.pack(pady=10)                       # размещает кнопку в окне
+app.mainloop()                          # запускает главный цикл окна
+
+
+# --- 12. SQLITE3 (Базы данных) ---
+import sqlite3
+conn = sqlite3.connect("base.db")       # подключается к файлу базы данных (или создаёт его)
+cursor = conn.cursor()                  # создаёт курсор для выполнения SQL-запросов
+cursor.execute("CREATE TABLE IF NOT EXISTS users (name TEXT)") # создаёт таблицу, если её ещё нет
+cursor.execute("INSERT INTO users VALUES (?)", ("Алекс",)) # добавляет новую запись в таблицу
+conn.commit()                           # сохраняет изменения в файл базы
+rows = cursor.execute("SELECT * FROM users").fetchall() # забирает все строки из таблицы списком
+conn.close()                            # закрывает соединение с базой данных
