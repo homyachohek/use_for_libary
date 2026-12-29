@@ -1,0 +1,6 @@
+import customtkinter as ctk
+ctk.set_appearance_mode("dark")   # включает тёмную тему оформления
+app = ctk.CTk()                   # создаёт современное окно
+btn = ctk.CTkButton(app, text="Жми", corner_radius=10) # создаёт скруглённую кнопку
+btn.pack(pady=10)                 # размещает кнопку в окне
+app.mainloop()                    # запускает главный цикл окна
