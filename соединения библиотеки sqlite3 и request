@@ -1,0 +1,14 @@
+import requests
+import sqlite3
+
+# 1. Получаем данные через requests
+data = requests.get("https://catfact.ninja").json()
+fact_text = data["fact"]
+
+# 2. Сохраняем полученные данные в базу sqlite3
+conn = sqlite3.connect("facts.db")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE IF NOT EXISTS facts (text TEXT)")
+cursor.execute("INSERT INTO facts (text) VALUES (?)", (fact_text,))
+conn.commit()
+conn.close()
