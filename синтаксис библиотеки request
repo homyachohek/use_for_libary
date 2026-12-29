@@ -1,0 +1,38 @@
+import requests
+import customtkinter as ctk
+
+SERVER_URL = "http://127.0.0.1:8000" # адрес нашего работающего server.py
+
+# --- Функции общения с сервером (requests) ---
+def send_to_server():
+    text = entry.get()
+    if text:
+        res = requests.post(f"{SERVER_URL}/add", json={"text": text}).json() # отправляем текст на сервер
+        status_label.configure(text=res["status"])
+        entry.delete(0, "end")
+
+def load_from_server():
+    res = requests.get(f"{SERVER_URL}/all").json() # забираем все записи из базы сервера
+    textbox.delete("1.0", "end")
+    for note in res["notes"]:
+        textbox.insert("end", f"• {note}\n")
+
+# --- Графический интерфейс (CustomTkinter) ---
+ctk.set_appearance_mode("dark")
+app = ctk.CTk()
+app.title("Клиент-Сервер App")
+app.geometry("400x350")
+
+entry = ctk.CTkEntry(app, placeholder_text="Введите заметку...", width=250)
+entry.pack(pady=10)
+
+ctk.CTkButton(app, text="Сохранить в БД", command=send_to_server).pack(pady=5)
+ctk.CTkButton(app, text="Загрузить из БД", command=load_from_server).pack(pady=5)
+
+status_label = ctk.CTkLabel(app, text="")
+status_label.pack(pady=5)
+
+textbox = ctk.CTkTextbox(app, width=320, height=130)
+textbox.pack(pady=10)
+
+app.mainloop()
