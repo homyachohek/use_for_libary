@@ -1,0 +1,33 @@
+import sqlite3
+
+# --- 1. Подключение и создание курсора ---
+conn = sqlite3.connect("shop.db")                 # открывает файл базы данных shop.db (если файла нет — создаст его сам)
+cursor = conn.cursor()                            # создаёт «курсор» — инструмент, который выполняет команды в базе
+
+# --- 2. Создание таблицы ---
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (                -- создаёт таблицу users, если её ещё нет
+    id INTEGER PRIMARY KEY AUTOINCREMENT,         -- уникальный номер записи (растёт сам: 1, 2, 3...)
+    user_id INTEGER,                              -- столбец для целых чисел (например, ID в Telegram)
+    name TEXT                                     -- столбец для текста (имя пользователя)
+)
+""")
+
+# --- 3. Добавление данных (INSERT) ---
+cursor.execute("INSERT INTO users (user_id, name) VALUES (?, ?)", (12345, "Алекс")) # безопасно добавляет новую строку (вместо ? подставляются данные из кортежа)
+conn.commit()                                     # сохраняет изменения в файл базы (обязательно после INSERT, UPDATE, DELETE!)
+
+# --- 4. Чтение данных (SELECT) ---
+cursor.execute("SELECT * FROM users")             # запрашивает все столбцы (*) из таблицы users
+all_users = cursor.fetchall()                     # забирает все найденные строки в виде списка кортежей: [(1, 12345, 'Алекс')]
+
+cursor.execute("SELECT name FROM users WHERE user_id = ?", (12345,)) # ищет имя конкретного пользователя по его user_id
+one_user = cursor.fetchone()                      # забирает только одну первую найденную строку: ('Алекс',)
+
+# --- 5. Обновление и удаление (UPDATE / DELETE) ---
+cursor.execute("UPDATE users SET name = ? WHERE user_id = ?", ("Макс", 12345)) # меняет имя у пользователя с user_id 12345
+cursor.execute("DELETE FROM users WHERE user_id = ?", (12345,)) # удаляет запись пользователя из базы
+conn.commit()                                     # сохраняет изменения
+
+# --- 6. Закрытие базы ---
+conn.close()                                      # закрывает соединение с файлом базы данных
