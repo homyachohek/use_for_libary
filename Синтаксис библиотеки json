@@ -1,0 +1,11 @@
+import json
+
+data = {"имя": "Игрок", "очки": 100}      # создаём обычный словарь с данными игры
+
+with open("save.json", "w", encoding="utf-8") as file: # открываем файл на запись ("w")
+    json.dump(data, file, indent=4, ensure_ascii=False) # сохраняем словарь в файл с отступами и русскими буквами
+
+with open("save.json", "r", encoding="utf-8") as file: # открываем файл на чтение ("r")
+    loaded = json.load(file)             # загружаем данные из файла обратно в словарь
+
+print(loaded["имя"])                     # обращаемся к загруженным данным по ключу
