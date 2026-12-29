@@ -1,0 +1,43 @@
+import sqlite3
+import requests
+import uvicorn
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI() # создаём сервер
+
+# --- 1. Инициализация базы данных (sqlite3) ---
+def init_db():
+    with sqlite3.connect("app.db") as conn: # открываем базу (with сам закроет соединение)
+        conn.execute("CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, text TEXT)")
+
+init_db()
+
+# --- 2. Схема входящих данных ---
+class Note(BaseModel):
+    text: str
+
+# --- 3. Маршруты сервера (FastAPI) ---
+@app.post("/add") # принимает данные от клиента (бота или ПК-программы) и кладёт в базу
+def add_note(note: Note):
+    with sqlite3.connect("app.db") as conn:
+        conn.execute("INSERT INTO notes (text) VALUES (?)", (note.text,))
+        conn.commit()
+    return {"status": "Сохранено в базу!"}
+
+@app.get("/all") # достаёт все записи из базы и отдаёт клиенту
+def get_notes():
+    with sqlite3.connect("app.db") as conn:
+        rows = conn.execute("SELECT text FROM notes").fetchall()
+    return {"notes": [row[0] for row in rows]}
+
+@app.get("/fact") # сервер сам идёт в чужой API через requests, сохраняет в базу и отдаёт ответ
+def get_random_fact():
+    fact = requests.get("https://catfact.ninja").json()["fact"]
+    with sqlite3.connect("app.db") as conn:
+        conn.execute("INSERT INTO notes (text) VALUES (?)", (fact,))
+        conn.commit()
+    return {"fact": fact}
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8000) # запускаем сервер
