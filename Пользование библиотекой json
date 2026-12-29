@@ -1,0 +1,20 @@
+import json
+
+# --- Сохранение в файл ---
+data = {"имя": "Игрок", "очки": 100, "инвентарь": ["меч", "щит"], "жив": True}
+
+with open("save.json", "w", encoding="utf-8") as file:
+    json.dump(data, file, indent=4, ensure_ascii=False)  # записывает словарь в файл (indent=4 — отступы, ensure_ascii=False — русские буквы)
+
+# --- Загрузка из файла ---
+with open("save.json", "r", encoding="utf-8") as file:
+    loaded_data = json.load(file)                        # читает файл и превращает его обратно в словарь Python
+
+# --- Работа со строками (без файлов, в памяти) ---
+json_text = json.dumps(data, ensure_ascii=False)         # превращает словарь в обычную строку (удобно для шифрования или отправки по сети)
+parsed_data = json.loads(json_text)                      # превращает JSON-строку обратно в словарь Python
+
+# --- Основные параметры для dump / dumps ---
+# indent=4              — делает красивое форматирование с отступами в 4 пробела
+# ensure_ascii=False    — сохраняет кириллицу как есть, а не в виде кодов \u0418...
+# sort_keys=True        — автоматически сортирует все ключи в словаре по алфавиту
